@@ -1,0 +1,32 @@
+[package]
+name = "owui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GPU-native UI framework"
+keywords = ["desktop", "gui"]
+categories = ["gui"]
+repository = "https://github.com/Yamrc/OwUI"
+license.workspace = true
+publish = true
+
+[lib]
+path = "src/lib.rs"
+
+[[test]]
+name = "desktop_wake"
+harness = false
+
+[dependencies]
+bitflags.workspace = true
+slotmap.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(any(windows, target_os = "macos", target_os = "linux"))'.dependencies]
+softbuffer.workspace = true
+winit.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+softbuffer = { workspace = true, features = ["wayland", "wayland-dlopen", "x11", "x11-dlopen"] }
+winit = { workspace = true, features = ["wayland", "wayland-csd-adwaita", "wayland-dlopen", "x11"] }
